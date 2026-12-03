@@ -1,0 +1,12 @@
+Subject: OAO ACDL QA Job Aid
+
+Hi OAO QA team,
+
+I’ve attached the Adobe Client Data Layer (ACDL) QA Job Aid prepared by Bounteous. It walks you through how to open the data layer in your browser, find the event you’re testing, and compare its values with the user story’s acceptance criteria. It also shows how to capture screenshots and event details when recording your results.
+
+The guide includes worked examples for the page view and application auto-approval events. These examples show when each event should appear and how to spot a missing or duplicate event. You can follow the same steps for the other OAO events and use the guide as a reference during testing.
+
+The QA environment is still being updated with the ACDL changes. Once the changes are deployed and the environment is ready, I’ll share the QA URL so you can start testing. I’ll share the detailed test cases for page views and the other events separately.
+
+Thanks,
+Vamsi
