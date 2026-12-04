@@ -1,38 +1,57 @@
 Segment Sentinel V10
-Example segments for the six CJA failure scenarios
+Live CJA evidence for six test scenarios
+4 December 2026
 
-Select CJA in Segment Sentinel. Use an 85% similarity threshold for the saved segment examples below. The observations come from the V10 retest on 4 December 2026.
+Select CJA in Segment Sentinel and use an 85% similarity threshold.
+Four failures were reproduced with live data. The Workspace note case
+passed in the dashboard. Adobe blocked the two invalid segment saves.
 
-1. Protect an approved segment with no Workspace use
+1. Protect an approved segment with no Workspace use — Fail
 
 Data View — CJA - MCP Analysis - SD
 Segment A — 2+ Visits in Any 3 Days
 Segment B — CJA-QA-46 - Approved unused repeat visitors copy
 
-Search Exact Duplicate Groups for Segment B. Open Details and check the approval status and Workspace use for both segments.
+Search Exact Duplicate Groups for Segment B and open Details.
 Expected — Keep Segment A because it is Approved, even with zero Workspace uses.
-Observed — The pair was Exact at 100%. Both segments had zero recorded Workspace uses. The group suggested removing duplicates without identifying the approved segment to keep.
+Observed — The pair was Exact at 100%. Segment A was Approved, Segment B
+was Not Approved, and both showed zero Workspace uses. The pair said
+“Can be deleted: both unused”. The group advised keeping one of five
+segments without naming the approved segment to keep.
 
-2. Ignore a segment ID written only in a Workspace note
+2. Ignore a segment ID written only in a Workspace note — Pass in the live dashboard
 
-Local test fixture
-Example segment — Checkout, with the sample ID checkout-base
+Report scope — All Data Views
+Segment Data View — CJA - MCP Analysis - SD
+Saved QA segment — CJA QA | Workspace Note Only
+Saved QA project — CJA QA | Segment ID in Note Only
 
-Use a sample Workspace response with checkout-base in the annotation text. Leave the segment filters and segment reference list empty.
-Expected — Show zero Workspace uses for Checkout. An annotation by itself creates no segment reference.
-Observed — V10 counted one Workspace use from the note.
+The segment ID is the text in the QA panel's description. Adobe's
+project detail returned the description and an empty list of segment
+references. The project was saved under the test account.
+Expected — Show zero Workspace uses because the segment is absent from
+the project's filters.
+Observed — Segment Sentinel showed zero uses. As a check, it showed two
+uses for POC_SEG_CLEANUP_01_Page Type - Exact A, and Adobe listed two
+projects that use that segment as a component.
+Why the earlier failure did not appear — Adobe omitted the panel
+description from the project list used by the report. The same comparison
+code counted the ID when checked directly against Adobe's full project
+detail. This did not affect the live dashboard result.
 
-3. Skip segments with missing or empty definitions
+3. Skip segments with missing or empty definitions — Blocked by Adobe
 
-Local test fixture
-Record A — Missing definition. Omit the definition field.
-Record B — Empty definition. Set the definition field to {}.
+Data View — CJA - MCP Analysis - SD
+Attempted segment A — CJA QA | Missing Definition
+Attempted segment B — CJA QA | Empty Definition
 
-Use two separate sample segment records in the same Data View.
-Expected — Leave both out of duplicate matching and flag the rules for review.
-Observed — V10 showed an Exact match at 100%.
+Adobe returned HTTP 400 for both save requests. The first was rejected
+because a definition is required. The second was rejected because an
+empty definition failed validation. Neither segment was saved. All 235
+segments returned by Adobe had a non-empty definition. There is no
+saved pair to use as proof of a failure in the live dashboard.
 
-4. Account for segments matched only across Data Views
+4. Account for segments matched only across Data Views — Fail
 
 Report scope — All Data Views
 Segment A — POC_SEG_CLEANUP_05_Engaged Sessions - Threshold 2
@@ -40,25 +59,37 @@ Segment A Data View — CJA - MCP Analysis - SD
 Segment B — Engaged Sessions (2+ Events) (Copy)
 Segment B Data View — Segmentation Analysis
 
-Download Comparison Results and find the row with both names. Then search for each segment in the dashboard's duplicate groups and Unique list.
-Expected — Make the cross-view match traceable and include the Data View for each side in the export.
-Observed — The Excel download showed the pair as Exact at 100% without Data View columns. Both segments were absent from the dashboard's duplicate groups and Unique list.
+Download Comparison Results and find the row with both names. Search
+the dashboard's duplicate groups and Unique list for each name.
+Expected — Show where each segment can be found and include both Data
+View names in the export.
+Observed — The live Excel download showed the pair as Exact at 100%
+but had no Data View columns. Both segments were absent from Exact
+Duplicate Groups, Near-Duplicate Groups and the Unique list.
 
-5. Export similarity scores as numbers
+5. Export similarity scores as numbers — Fail
 
 Data View — CJA - MCP Analysis - SD
 Segment A — POC_SEG_CLEANUP_01_Page Type - Exact A
 Segment B — POC_SEG_CLEANUP_02_Page Type - Exact A Copy
 
-Download Comparison Results. Find the row for this pair and check its Similarity (%) cell with Excel's ISNUMBER function.
-Expected — ISNUMBER returns TRUE because the score is stored as a number.
-Observed — The export displayed 100.00 but stored it as text. This also affected the other scores in the SD comparison download.
+Download Comparison Results and find the row for this pair. Use
+Excel's ISNUMBER function on the Similarity (%) cell.
+Expected — ISNUMBER returns TRUE.
+Observed — The downloaded file stored 100.00 as text. All 158 scores
+in that download were stored as text.
 
-6. Reopen a report after closing the loading tab
+6. Reopen a report after closing the loading tab — Fail
 
 Data View — CJA - MCP Analysis - SD
-Example segments to look for in the finished report — POC_SEG_CLEANUP_01_Page Type - Exact A and POC_SEG_CLEANUP_02_Page Type - Exact A Copy.
+Example segments in the completed report — POC_SEG_CLEANUP_01_Page Type - Exact A
+and POC_SEG_CLEANUP_02_Page Type - Exact A Copy
 
-Select the Data View and generate the report. Close the new loading tab while it is still loading. Keep the original Segment Sentinel tab open and wait for the report to finish.
-Expected — The original tab offers a link to reopen the completed report.
-Observed — In the controlled browser retest, the original tab said the dashboard had opened and showed no link to reopen it.
+Generate the report and close the new tab while it shows the loading
+page. Leave the original tab open and wait for the report to finish.
+Expected — The original tab offers a link to open the completed report.
+Observed — The live report finished successfully after the tab was
+closed. The original tab said “Your dashboard opened in a new tab.”
+Only the original tab remained open, and it offered no link to the
+finished report. The completed dashboard returned HTTP 200 when opened
+directly from the address returned by the report request.
