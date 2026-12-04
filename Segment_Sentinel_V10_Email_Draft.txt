@@ -1,0 +1,12 @@
+Subject — Updated Segment Sentinel code and test cases
+
+Hi Team,
+
+Please find attached the updated Segment Sentinel code and the test case document for CJA and Adobe Analytics.
+
+I enabled the Adobe Analytics tab and updated the comparison logic to check the full segment rules before marking two segments as exact duplicates. I created 29 test segments in Adobe Analytics, including 12 in this round, and tested the duplicate results, dashboard and Excel export.
+
+Please test the updated tool and share your findings.
+
+Thanks,
+Rajavel
