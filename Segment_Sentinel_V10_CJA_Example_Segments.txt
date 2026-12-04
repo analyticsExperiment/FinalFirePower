@@ -1,0 +1,64 @@
+Segment Sentinel V10
+Example segments for the six CJA failure scenarios
+
+Select CJA in Segment Sentinel. Use an 85% similarity threshold for the saved segment examples below. The observations come from the V10 retest on 4 December 2026.
+
+1. Protect an approved segment with no Workspace use
+
+Data View — CJA - MCP Analysis - SD
+Segment A — 2+ Visits in Any 3 Days
+Segment B — CJA-QA-46 - Approved unused repeat visitors copy
+
+Search Exact Duplicate Groups for Segment B. Open Details and check the approval status and Workspace use for both segments.
+Expected — Keep Segment A because it is Approved, even with zero Workspace uses.
+Observed — The pair was Exact at 100%. Both segments had zero recorded Workspace uses. The group suggested removing duplicates without identifying the approved segment to keep.
+
+2. Ignore a segment ID written only in a Workspace note
+
+Local test fixture
+Example segment — Checkout, with the sample ID checkout-base
+
+Use a sample Workspace response with checkout-base in the annotation text. Leave the segment filters and segment reference list empty.
+Expected — Show zero Workspace uses for Checkout. An annotation by itself creates no segment reference.
+Observed — V10 counted one Workspace use from the note.
+
+3. Skip segments with missing or empty definitions
+
+Local test fixture
+Record A — Missing definition. Omit the definition field.
+Record B — Empty definition. Set the definition field to {}.
+
+Use two separate sample segment records in the same Data View.
+Expected — Leave both out of duplicate matching and flag the rules for review.
+Observed — V10 showed an Exact match at 100%.
+
+4. Account for segments matched only across Data Views
+
+Report scope — All Data Views
+Segment A — POC_SEG_CLEANUP_05_Engaged Sessions - Threshold 2
+Segment A Data View — CJA - MCP Analysis - SD
+Segment B — Engaged Sessions (2+ Events) (Copy)
+Segment B Data View — Segmentation Analysis
+
+Download Comparison Results and find the row with both names. Then search for each segment in the dashboard's duplicate groups and Unique list.
+Expected — Make the cross-view match traceable and include the Data View for each side in the export.
+Observed — The Excel download showed the pair as Exact at 100% without Data View columns. Both segments were absent from the dashboard's duplicate groups and Unique list.
+
+5. Export similarity scores as numbers
+
+Data View — CJA - MCP Analysis - SD
+Segment A — POC_SEG_CLEANUP_01_Page Type - Exact A
+Segment B — POC_SEG_CLEANUP_02_Page Type - Exact A Copy
+
+Download Comparison Results. Find the row for this pair and check its Similarity (%) cell with Excel's ISNUMBER function.
+Expected — ISNUMBER returns TRUE because the score is stored as a number.
+Observed — The export displayed 100.00 but stored it as text. This also affected the other scores in the SD comparison download.
+
+6. Reopen a report after closing the loading tab
+
+Data View — CJA - MCP Analysis - SD
+Example segments to look for in the finished report — POC_SEG_CLEANUP_01_Page Type - Exact A and POC_SEG_CLEANUP_02_Page Type - Exact A Copy.
+
+Select the Data View and generate the report. Close the new loading tab while it is still loading. Keep the original Segment Sentinel tab open and wait for the report to finish.
+Expected — The original tab offers a link to reopen the completed report.
+Observed — In the controlled browser retest, the original tab said the dashboard had opened and showed no link to reopen it.
