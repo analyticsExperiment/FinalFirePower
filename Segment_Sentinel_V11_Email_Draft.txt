@@ -1,0 +1,11 @@
+Subject — Segment Sentinel update and CJA retest
+
+Hi Team,
+
+I created “CJA QA | Repeat visitors used in Workspace” and used it in a Workspace project. The tool still suggests removing the approved original when another copy is in use. I have added this result to the test case document.
+
+The Adobe Analytics dashboard now shows Global and Published segment counts. Both cards have a View segments link to open the list.
+
+Please find attached the updated code and test cases for CJA and Adobe Analytics. Please test the updated build and share your findings.
+
+Thanks
