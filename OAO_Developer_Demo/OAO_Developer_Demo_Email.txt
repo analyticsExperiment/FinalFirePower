@@ -1,0 +1,11 @@
+Subject: OAO demo agenda and QA preparation
+
+Hi Team,
+
+The OAO team is preparing a demo of the code changes for Adobe Client Data Layer (ACDL) tracking. My understanding is that they’ll walk through the pages and user actions in scope, show when events should fire or stay silent, and explain which parameters and values each event sends to the data layer.
+
+During the demo, I’ll capture screenshots of the page or action and the matching ACDL event in the browser console, with its parameters and values visible. I’ll note the exact point in the flow where each event fires so we can repeat the same steps during QA.
+
+I’ll ask the OAO team to confirm whether all agreed events and parameters are covered and flag any known gaps or exceptions, such as missing or duplicate events. I’ll also ask who owns tracking issues, where we should report them, and which QA build and URL we should use.
+
+I’ll start testing once we’ve confirmed the scope and the QA environment is ready.
