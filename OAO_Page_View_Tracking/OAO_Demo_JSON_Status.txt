@@ -1,0 +1,41 @@
+OAO demo JSON reconciliation status
+
+Counts
+
+Screenshot attachments: 10
+Distinct image files: 8
+Raw JSON files received: 0. The JSON records were transcribed from screenshots.
+Event appearances across the screenshots: 39
+Repeated event appearances: 10
+Unique JSON event records: 29, across 8 distinct event names
+Added to the test cases: 11
+Saved separately without a matching test case: 18
+
+Test case workbook updates
+
+Page-view tracking: 11 pageView records added to OAO_Page_View_Tracking_Test_Cases_With_Demo_JSON.xlsx. Column D on the Screen Checks sheet contains the demo JSON and uses pale red to mark populated cells for review.
+Application auto-approval: 0 records added. The screenshots showed no applicationAutoApproved event.
+Promotion enrollment success: 0 records added. The screenshots showed no promotionEnrollmentSuccess event.
+
+Screen Checks cell references
+
+Test ID   Screen ID      Cell
+SC-01     OAO-START-01   D4
+SC-07     OAO-PROD-01    D10
+SC-14     OAO-INFO-01    D17
+SC-15     OAO-INFO-02    D18
+SC-16     OAO-INFO-03    D19
+SC-17     OAO-INFO-04    D20
+SC-18     OAO-INFO-05    D21
+SC-28     OAO-AGREE-03   D31
+SC-29     OAO-REG-01     D32
+SC-32     OAO-FUND-01    D35
+SC-49     OAO-FINISH-02  D52
+
+Unmatched records
+
+The 18 records saved in OAO_Demo_Unmatched_JSON.txt comprise 11 RouteChange records, six custom events (ApplicationStart, AddProduct, Checkout, PersonalInfoStart, PersonalInfoComplete, and FundingPageComplete), and one Processing pageView (OAO-PROC-01).
+
+Review notes
+
+Two RouteChange records were cropped. Their JSON entries contain the visible fields. The Pending Review timestamp in D52 is faint and should be confirmed against the original demo export. The inserted JSON contains demo reference values for QA review.
