@@ -1,0 +1,57 @@
+Segment Name,Adobe Template ID,Description
+0 Days,0_days_since_last_visit,Visitors to the site whose last visit was less than 1 day ago.
+1-5 Days,1_to_5_days_since_last_visit,Visitors to the site whose last visit was between 1 and 5 days ago.
+100+ Days,more_than_100_days_since_last_visit,Visitors to the site whose last visit was more than 100 days ago.
+11-20 Days,11_to_20_days_since_last_visit,Visitors to the site whose last visit was between 11 and 20 days ago.
+21-50 Days,21_to_50_days_since_last_visit,Visitors to the site whose last visit was between 21 and 50 days ago.
+51-100 Days,51_to_100_days_since_last_visit,Visitors to the site whose last visit was between 51 and 100 days ago.
+6-10 Days,6_to_10_days_since_last_visit,Visitors to the site whose last visit was between 6 and 10 days ago.
+Abandon Cart,Abandon_Cart,Visitors who added items to their cart but didn't complete the purchase.
+All Visits,All_Visits,All visitors to the site.
+Android,android_activity,"Visitors who accessed the site from Android devices, such as Android phones and tablets."
+Canada,canada,Visitors who accessed the site from Canada.
+Chrome Browsers,chrome_browsers,Visitors who accessed the site from a Chrome browser.
+Co-op regions,usa_or_canada,Visitors who accessed the site from either the United States or Canada.
+Co-op unsupported regions,rest_of_world,Visitors who accessed the site from anywhere outside the United States or Canada.
+First Time Visits,First_Time_Visits,Visitors who visited the site only 1 time.
+Has an Action,Has_An_Action,"Visitors who have completed a certain action on the site, such as making a purchase or completing a form."
+"ITP Visitors (ITP 2.1, Non-CNAME implementations)",itp_2_1_visitors_non_cname_implementations,"Visitors with browsers that are affected by ITP 2.1. Specifically, starting with any browsers on iOS 12.2 as well Safari 12.1. ITP 2.1 applied to implementations where Adobe cookies were set as first-party using JavaScript. This did not impact implementations using a CNAME to set server-side first party cookies. CNAME implementations were impacted in November 2020 when ITP was extended to CNAME implementations."
+ITP Visitors (Nov 2020 Update for CNAME),itp_visitors_nov_2020_update_for_cname,"If you are setting first-party cookies using a CNAME implementation, this segment will capture which users are on affected browsers. Specifically Safari on Big Sur or all browsers on iOS 14.2+. NOTE: Currently (May 2020) for all major browsers the user agent string incorrectly represents Mac OS 11.x as Mac OS 10.x. This makes it impossible to determine if user is using Mac OS 11 and thus subject to the change in ITP to apply to CNAME implementations. This segment will be affected by this inaccuracy. At this point it is unclear when or if this will be corrected. In November of 2020, ITP policy was updated to apply to implementations where cookies were set via a CNAME."
+Media Content Type: AoD,video_media_content_type_aod,Visitors who interacted specifically with Advertising on Demand (AoD) content while visiting the site.
+Media Content Type: Audiobook,video_media_content_type_audiobook,Visitors who interacted specifically with audiobook content while visiting the site.
+Media Content Type: Linear,video_media_content_type_linear,"Visitors who interacted specifically with linear media content while visiting the site, such as live streaming or broadcast TV."
+Media Content Type: Live,video_media_content_type_live,Visitors who interacted specifically with live content while visiting the site.
+Media Content Type: Podcast,video_media_content_type_podcast,Visitors who interacted specifically with podcast content while visiting the site.
+Media Content Type: VoD,video_media_content_type_vod,Visitors who interacted specifically with Video on Demand (VoD) content while visiting the site.
+Media Stream Type: All,video_media_stream_type_all,Visitors who interacted specifically with any type of media content while visiting the site.
+Media Stream Type: Audio,video_media_stream_type_audio,Visitors who interacted specifically with audio content while visiting the site.
+Media Stream Type: Video,video_media_stream_type_video,Visitors who interacted specifically with video content while visiting the site.
+Mobile App Hits,Mobile_App_Hits,The number of visits to the mobile app from the mobile device.
+Mobile Hits,Mobile_Hits,The number of visits to the site from a mobile device.
+Mobile Web Hits,Mobile_Web_Hits,The number of visits to the website from a mobile device.
+"Non-ITP Visitors (ITP 2.1, Non-CNAME implementations)",non_itp_visitors_non_cname_implementations,Visitors with browsers that are affected by ITP 2.1. Specifically starting with any browsers on iOS 12.2 as well Safari 12.1. ITP 2.1 applied to implementations where Adobe cookies were set as first-party using JavaScript. This did not impact implementations using a CNAME to set server-side first party cookies. CNAME implementations were impacted in November 2020 when ITP was extended to CNAME implementations.
+Non-ITP Visitors (Nov 2020 Update for CNAME),non_itp_visitors_nov_2020_update_for_cname,"If you are setting first-party cookies using a CNAME implementation, this segment will filter out non-ITP Visitors. Giving a clear view of metrics like ""Unique Visitors"". In November of 2020, ITP policy was updated to apply to implementations where cookies were set via a CNAME."
+Non-Purchasers,Non-Purchasers,"Identifies visitors who have never completed a purchase, using visitor-level exclusion logic to capture all users without any order events in their profile."
+Non-Single Page Visit (Non-Bounces),Non-Single_Page_Visit_(Non-Bounces),Visitors who viewed more than 1 page during their visit.
+Paid Search,Paid_Search,Visitors who accessed the site through a paid search link.
+People who have had a Crash,people_who_had_a_crash,Visitors to the site who experienced a website crash while visiting the site.
+People who have not had a Crash,Does_Not_Have_Mobile_Crash,Visitors who used a mobile device to access the site and who did not experience a crash while visiting the site.
+Purchasers,Purchasers,Visitors to the site who made a purchase.
+Return Visits,Return_Visits,Visitors who visited the site more than 1 time.
+Single Page Visits,Single_Page_Visits,Visitors who viewed only 1 page during their visit.
+USA,usa,Visitors who accessed the site from the United States.
+Users returning after 7 days,users_returning_after_7_days,Visitors who returned to the site after an absence of 7 or more days.
+Viewed Product didn't Add to Cart,Viewed_Product_didn't_Add_to_Cart,Visitors who viewed a product without adding it to their cart.
+Visits from Campaign,Visits_from_Campaign,Visitors who accessed the site through a specific marketing campaign.
+Visits from Mobile Devices,Visits_from_Mobile_Devices,Visitors who accessed the site from a mobile device.
+Visits from Natural Search,Visits_from_Natural_Search,Visitors who accessed the site through a natural search link (not a paid search link).
+Visits from Non-Mobile Devices,Visits_from_Non-Mobile_Devices,Visitors who accessed the site from a device that is not a mobile device.
+Visits from Phones,Visits_from_Phones,Visitors who accessed the site from a mobile phone rather than another type of mobile device.
+Visits from Search Engines,Visits_from_Search_Engines,Visitors who accessed the site through a link result that was returned from a search engine.
+Visits from Social Sites,Visits_from_Social_Sites,Visitors who accessed the site through a link from a social media platform.
+Visits from Tablets,Visits_from_Tablets,Visitors who accessed the site from a tablet rather than another type of mobile device.
+Visits with Visitor ID Cookie,Visits_with_Visitor_ID_Cookie,Visitors who accessed the site and can be identified by a unique visitor ID cookie.
+Visits with a Referrer,visits_with_referrer,Visitors who arrived at the site from another website or source.
+Visits with a Tracking Code,Visits_With_Tracking_Code,The number of visitors who arrived at the site through a specific tracking code or parameter.
+Web Hits,Web_Hits,Hits from a browser that are not from a mobile application.
+iOS,ios_activity,"Visitors who accessed the site from Apple iOS devices, such as iPhones and iPads."
