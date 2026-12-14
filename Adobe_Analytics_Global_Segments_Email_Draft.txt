@@ -1,0 +1,14 @@
+Subject — Global segments in Adobe Analytics
+
+Hi Swapnali,
+
+I checked the 56 segments listed under Global Segments in Segment Sentinel. All 56 are built-in Adobe templates. I also couldn't find "0 Days" under Components > Segments. It appeared only when I included templates in the Adobe API results.
+
+Could you please open an Analysis Workspace project and search for "Visits from Mobile Devices" in the left panel? You can identify the template by the Adobe logo next to its name.
+
+I also confirmed that all 17 of our AA Complex test segments are already shared with everyone. To check your access, please search for "AA Complex P01" under Components > Segments with Demo Data 7616 selected.
+
+Please let me know if you can see both.
+
+Thanks,
+Shilpa
