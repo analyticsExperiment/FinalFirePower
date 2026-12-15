@@ -1,0 +1,30 @@
+Install Handcrafted by Nitz on this computer and verify it works locally.
+
+Use the laptop handoff release on GitHub.
+
+Download URL:
+https://github.com/analyticsExperiment/FinalFirePower/releases/download/nitz-laptop-handoff-2026-12-15/HandcraftedByNitz-Laptop-2026-12-15.zip
+
+Expected file: HandcraftedByNitz-Laptop-2026-12-15.zip
+Expected size: 220085053 bytes
+Expected SHA-256: 6db0aa621f476cc9cfc5bdaee2a4c4c70851c384a040034551718768033dc644
+
+1. Detect the OS and CPU architecture. Check available disk space, Node, npm and ports 5173 and 4317. If the ZIP is already on this computer, reuse it after verifying its size and SHA-256. Otherwise download it from the link above and verify both before extracting. Use Get-FileHash on Windows PowerShell or sha256sum on Linux. Stop if the archive does not match. If the temporary download link is unavailable, ask me for the verified ZIP.
+
+2. Extract into a writable folder under this user account. Preserve any existing installation, .env or SQLite database. Read README.md inside the extracted Handcrafted by Nitz folder and follow its instructions for this OS. Use the tested Node.js 24.23.0 and npm 12.2.3 from official sources. If installation requires a system permission, tell me exactly which step needs it. The handoff was verified on Debian 13 x86-64. The bundled README includes Windows PowerShell instructions, which were untested at handoff.
+
+3. In the app folder, for a fresh installation copy .env.example to .env. Run npm ci --ignore-scripts --no-audit --no-fund, then npm run db:seed. In Windows PowerShell, use npm.cmd if the PowerShell npm shim is blocked. Use the included scripts/local-data.mjs account command to create a local studio admin and a demo customer, with addresses such as studio-admin@example.test and demo-shopper@example.test. Let me save the generated passwords locally. Keep passwords, tokens and private configuration out of chat, screenshots and uploaded files.
+
+4. Run npm run dev:review and keep it running for me. Use the temporary review database for test activity. Keep the app on localhost, with payments simulated and email and WhatsApp in preview mode. If either port is occupied, identify the process before taking action. The bundled README explains npm run dev:full for a persistent local workspace after review.
+
+5. Verify these addresses in a browser and the health endpoint over HTTP:
+   Storefront: http://127.0.0.1:5173/
+   Christmas collection: http://127.0.0.1:5173/shop?occasion=christmas
+   Calligraphy: http://127.0.0.1:5173/calligraphy
+   Customer sign-in: http://127.0.0.1:5173/login
+   Studio sign-in: http://127.0.0.1:5173/admin/login
+   API health: http://127.0.0.1:4317/api/health
+
+6. Use fictional details in review mode. Verify that a Tree card enquiry appears in the studio and that the Custom fridge magnet can complete a simulated checkout. Check the studio for the matching order and email and WhatsApp previews. Run npm test and npm run build. Fix setup issues as needed and report any check you could not complete.
+
+Please perform the setup and verification on this machine. Report the install folder, the local URLs, test results, and how to stop and restart the app. Ask me only for access or a decision you need to continue.
