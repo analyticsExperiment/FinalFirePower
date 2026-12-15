@@ -1,0 +1,2 @@
+Sky update — I’ve added nearly all the Sky vendors with a known JavaScript loader or library to the sheet, along with their script URLs.
+I’ll continue reviewing the remaining vendors and update the sheet as I go.
