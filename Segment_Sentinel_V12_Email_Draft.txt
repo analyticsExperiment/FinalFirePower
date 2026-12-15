@@ -1,13 +1,8 @@
-Subject — Segment Sentinel update for Adobe Analytics
-
 Hi Team,
 
-I have fixed and retested all six issues reported for Adobe Analytics.
+All the reported issues have been fixed. Please find the updated code attached.
 
-Please find the updated code here.
-https://github.com/analyticsExperiment/FinalFirePower/raw/2152dce931f9365a7e51c78736dd1cd42b05fab1/Segment_Sentinel_V12_Code.zip
-
-Kindly test all the scenarios in both Adobe Analytics and CJA and share your findings with me.
+Kindly test it and share your feedback with me.
 
 Thanks,
 Shilpa
