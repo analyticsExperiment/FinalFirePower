@@ -1,0 +1,14 @@
+Subject — OAO QA readiness and test access
+
+Dear Team,
+
+We’re preparing to run the OAO test cases for Page View Tracking, Application Auto-Approval, and Promotion Enrollment Success. Could you confirm whether the code changes for each of these three tickets have been deployed and are working in QA? If any ticket is still pending, please let us know which one and when it’s expected to be ready for testing.
+
+For the tickets that are ready, please share the QA URL and the steps to reach the relevant pages. It would help to know where to start, which screens to visit for page-view tracking, and what steps or conditions are needed to trigger auto-approval and successful promotion enrollment.
+
+Please confirm whether we need specific test accounts, account permissions, or test data such as a promotion code. If so, could you share the setup details and provide any credentials through the usual secure channel? Please also confirm that the accounts and test data work in QA for the required scenarios.
+
+If there are any access requirements, known issues, or scenarios that are currently unavailable in QA, please include those details. Once we have the URL, navigation steps, and any required test accounts, we can begin validation using the three test-case documents we’ve prepared.
+
+Thanks,
+Vamsi
