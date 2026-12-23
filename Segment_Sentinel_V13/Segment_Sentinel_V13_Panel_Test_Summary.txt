@@ -1,0 +1,69 @@
+Segment Sentinel V13
+Workspace panel tests for Adobe Analytics and CJA
+
+Both Adobe Analytics cases passed. Both CJA cases failed. The two CJA failures come from using one Data View for a project whose panels use different Data Views.
+
+1. Project details and panel details
+
+Workspace can show the associated Report Suite in the Adobe Analytics Projects list and the associated Data View in the CJA Projects list. Use Customise table to show the column if it is hidden.
+
+The top-right dropdown on each panel shows which report suite or Data View that panel uses. A single project can contain panels with different selections. To work out where a segment is used, check the panel that contains it.
+
+2. Open the shared demo projects
+
+Adobe Analytics | QA Panel Check | AA | Three panels
+https://experience.adobe.com/#/analytics/spa/#/workspace/edit/6b2bf02f22dc5e5366f06b7b
+
+Customer Journey Analytics | QA Panel Check | CJA | Three panels
+https://experience.adobe.com/@eclerxsrvltdpapcptrsd/platform/analytics/#/workspace/edit/6b2bf04abe300173a7fd452e
+
+Adobe confirmed organisation-wide sharing for all four QA segments and view-only access to both projects. Open the links using your organisation's Adobe login. Adobe returned no sharing entries for the earlier Single Order segment. The new shared AA segment covers the same scenario.
+
+The AA project is associated with Analytics Training. The CJA project is associated with Segmentation Analysis.
+
+Panel | AA report suite    | CJA Data View           | QA segment used
+------|--------------------|-------------------------|-----------------
+1     | Analytics Training | Segmentation Analysis   | Both sources
+2     | Demo Data 7616     | CJA - MCP Analysis - SD | Same source
+3     | Demo Data 7616     | CJA - MCP Analysis - SD | Both sources
+
+3. Scenarios and results
+
+Scenario 1. Use a segment only where it was last saved.
+The Same source segment is used only on panel 2. In AA it was last saved in Demo Data 7616. In CJA it was last saved in CJA - MCP Analysis - SD. In both products the panel uses the same source where that segment was saved. Segment Sentinel should keep it out of Global. These specific segments have no duplicate matches, so they should appear under Unique.
+
+Scenario 2. Use a segment in two sources inside one project.
+The Both sources segment was saved against the source used by panel 1. It is used in panels 1 and 3, which have different sources. Segment Sentinel should show it once under Global, list both sources and count one dashboard.
+
+Segment                               Expected  Observed  Status
+------------------------------------  --------  --------  ------
+QA Panel Check | AA | Same source     Unique    Unique    Pass
+QA Panel Check | AA | Both sources    Global    Global    Pass
+QA Panel Check | CJA | Same source    Unique    Global    Fail
+QA Panel Check | CJA | Both sources   Global    Unique    Fail
+
+AA checked the source on the panel where each segment was used. CJA used the project record's Data View. It assigned Segmentation Analysis to Same source, even though that segment was only used in CJA - MCP Analysis - SD. It also missed the second Data View used by Both sources. The two CJA errors cancelled each other out in the Global count, so check the segment names in the lists.
+
+4. Repeat the test
+
+1. Open each Workspace project. Check the active segment and the source at the top right of its panels.
+2. Generate an AA report with All Report Suites at 85% in Segment Sentinel. For CJA, use All Data Views at 85%.
+3. Open the Global and Unique lists. Search for QA Panel Check in each list.
+4. Compare the listed segment names and sources with the results table above.
+
+Adobe returned data for each of the six panel queries. The Global and Unique results were verified in the Segment Sentinel browser interface.
+
+5. Where to find the test cases
+
+AA Success Cases, rows 82 and 83, records the two passes. CJA Fail Cases, rows 8 and 9, records the two new failures. Three CJA issues were reported before V13, and the Global list overlap on a narrow screen was already recorded in the first V13 review. The two new failures are about which Data Views the app assigns to the segments.
+
+Adobe references
+
+AA project list
+https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/build-workspace-project/freeform-overview
+AA panel report suites
+https://experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/build-workspace-project/multiple-report-suites
+CJA project list
+https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/build-workspace-project/freeform-overview
+CJA panel Data Views
+https://experienceleague.adobe.com/en/docs/analytics-platform/using/cja-workspace/panels/panels
