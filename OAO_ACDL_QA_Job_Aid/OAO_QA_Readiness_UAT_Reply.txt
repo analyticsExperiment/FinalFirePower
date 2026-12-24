@@ -1,0 +1,14 @@
+Subject — RE: OAO QA readiness and test access
+
+Hi Team,
+
+We understand that you’ll run the OAO journeys in QA and share the JSON files from those runs. That works for us. We’d also like to run the same journeys in UAT so we can verify the events directly in that environment.
+
+When you share the QA results, please include the full JSON payload for every event covered by the three test cases: Page View Tracking, Application Auto-Approval, and Promotion Enrollment Success. For each payload, please include the scenario and the screen or action that triggered the event so we can match it to the right test step.
+
+Could you share the UAT URL, where to start each journey, and the steps or conditions needed to reach each scenario? Please also let us know which test accounts, permissions, or test data we’ll need, including any applicable promotion codes. If credentials are required, please share them through the usual secure channel.
+
+We’ll use the QA JSON as a reference to verify that each expected event fires at the right step in UAT and carries the expected fields and values. If any of the three scenarios are currently unavailable in UAT, please let us know which ones and when they’re expected to be ready.
+
+Regards,
+Vamsi
