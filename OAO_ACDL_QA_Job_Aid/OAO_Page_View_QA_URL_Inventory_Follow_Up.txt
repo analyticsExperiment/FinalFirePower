@@ -1,0 +1,14 @@
+Subject — OAO page-view QA testing and expected URL values
+
+Hi Team,
+
+The page-view changes are available in QA, and we’ve started testing. We confirmed that pageView events fired on the 10 screens we checked manually.
+
+We’ve matched the QA JSON you shared to 36 screen cases so far. Could you share the steps to reach the remaining screens, including any direct QA test URLs, test accounts, or setup needed? This will help us cover screens that are only available in specific journeys.
+
+Do we have an approved URL inventory similar to the page name inventory? We observed that the same Agreements screen can be reached through both the Personal and Minor account journeys. The screen ID and page name are the same, but the returnUrl query parameter differs by journey.
+
+Could you share the expected pageUrl and cleanPageUrl for each applicable journey, including which query parameters and values are valid? If the expected URLs are defined by a rule, please confirm what we should compare against the browser URL during testing.
+
+Regards,
+Vamsi
