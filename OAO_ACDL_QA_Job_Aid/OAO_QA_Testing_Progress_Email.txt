@@ -1,0 +1,14 @@
+Subject: OAO QA Testing Progress Update
+
+Hi Coco,
+
+I wanted to share an update on the OAO QA testing. We have tested the Personal Account registration journey and the Custodial Account registration journey for minor accounts. So far, we have covered approximately 42 screens across the application.
+
+The promotion landing page was unavailable when we first attempted to test it. We reached out to the QA team, and the page is now working in the QA environment. We have since completed the promotion journey as well.
+
+During each journey, we are capturing the JSON output from the Adobe Client Data Layer for the screens we visit. We are recording the JSON in the test document and checking each event and its parameters against the expected values. We are also documenting our observations so that we can review any differences with the team.
+
+We have requested test credentials from the QA team to continue with the existing customer and Resume Application journeys. We will proceed with those flows as the required access becomes available and share further updates on our progress and any observations.
+
+Thanks,
+Vamsi
